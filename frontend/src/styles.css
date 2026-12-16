@@ -1,0 +1,71 @@
+:root {
+  font-family: "Pretendard", "Noto Sans KR", "Segoe UI", "Malgun Gothic", sans-serif;
+  color: #1e302d;
+  background: #f3f7f7;
+  line-height: 1.55;
+  font-synthesis: none;
+  --ink: #1e302d;
+  --muted: #4e665f;
+  --soft: #eff5f1;
+  --line: #d7e5de;
+  --teal: #146757;
+  --teal-dark: #0d4d42;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 290px; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #329f8a; outline-offset: 3px; }
+h1, h2, p, ul, ol { margin: 0; }
+svg { flex-shrink: 0; }
+
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 780; letter-spacing: -.045em; }
+.brand-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: #fff; background: var(--teal); }
+.brand-name-accent { color: var(--teal); }
+.page-heading h1 { font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.24; letter-spacing: -.055em; }
+.page-heading p { margin-top: 7px; color: var(--muted); word-break: keep-all; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px;
+  padding: 8px 15px; border: 1px solid transparent; border-radius: 8px;
+  white-space: nowrap; font-size: .91rem; font-weight: 720;
+}
+.primary { color: #fff; background: var(--teal); }
+.primary:hover { background: var(--teal-dark); }
+.secondary { border-color: #cdded5; color: #294439; background: #fff; }
+.secondary:hover:not(:disabled) { background: #edf5f0; }
+.button.small { min-height: 34px; padding: 5px 10px; font-size: .875rem; }
+.button:disabled { color: #63716c; background: #edf2ef; border-color: #dbe7df; }
+.panel { min-width: 0; padding: 19px 20px 20px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.panel-header h2 { font-size: 1.13rem; font-weight: 770; letter-spacing: -.04em; }
+.panel-header p { margin-top: 4px; color: var(--muted); font-size: .9rem; line-height: 1.48; word-break: keep-all; }
+.field { display: grid; gap: 5px; min-width: 0; color: var(--ink); font-size: .9rem; font-weight: 630; }
+.field small { margin-left: 5px; font-weight: 400; color: var(--muted); }
+.select-wrap { position: relative; display: block; }
+.select-wrap select { appearance: none; width: 100%; min-height: 41px; padding: 8px 32px 8px 10px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 7px; }
+.select-wrap svg { position: absolute; right: 10px; top: 12px; pointer-events: none; color: var(--muted); }
+.table-wrap { overflow: auto; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .89rem; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--soft); }
+tbody tr:last-child > * { border-bottom: 0; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+.kpi-icon { grid-row: 1 / 3; display: grid; place-items: center; width: 37px; height: 37px; border-radius: 8px; background: #e0f0e7; color: var(--teal); }
+.kpi-icon.blue { background: #e9f0fd; color: #32538d; }
+.kpi-icon.orange { background: #f8ece4; color: #8b4c25; }
+.kpi-label { color: var(--muted); font-size: .82rem; font-weight: 650; }
+.kpi-value { font-size: clamp(1.15rem, 2vw, 1.62rem); line-height: 1.28; font-weight: 790; font-variant-numeric: tabular-nums; }
+.kpi-unit { margin-left: 4px; font-size: .77rem; color: var(--muted); }
+.message { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.error-message { color: #883f28; border-color: #edd4c5; background: #fff6ee; }
+.spinner { animation: spin 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 650px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel { padding: 16px 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
