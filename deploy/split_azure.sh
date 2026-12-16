@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 umask 022
+trap 'printf "Service center deployment failed at line %s.\n" "$LINENO" >&2' ERR
 
 if [[ $# -ne 2 || $EUID -ne 0 ]]; then
     echo 'Usage as root: split_azure.sh AZURE_DNS_NAME SERVICE_CENTER_REVISION' >&2
@@ -84,6 +85,7 @@ if [[ ! -f $release/frontend/dist/index.html ]]; then
     rm -rf -- "$frontend/node_modules"
     mv -T "$work/release" "$release"
 fi
+chmod 0755 "$release"
 runuser -u www-data -- test -r "$release/frontend/dist/index.html"
 runuser -u repairlens -- test -r "$release/service_center.py"
 
